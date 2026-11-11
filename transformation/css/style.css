@@ -1,0 +1,147 @@
+body {
+  margin: 0;
+  padding: 40px 20px;
+  background-color: #dceaf4;
+  color: #354d63;
+  font-family: Georgia, serif;
+  text-align: center;
+  transition: background-color 1s, color 1s;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+.tree {
+  position: relative;
+  width: 260px;
+  height: 300px;
+  margin: 40px auto;
+  border-bottom: 5px solid white;
+}
+
+.trunk {
+  position: absolute;
+  width: 24px;
+  height: 230px;
+  background-color: #725344;
+  bottom: 0;
+  left: 118px;
+}
+
+.branch {
+  position: absolute;
+  width: 95px;
+  height: 15px;
+  background-color: #725344;
+  bottom: 145px;
+}
+
+.left {
+  right: 130px;
+  transform: rotate(40deg);
+  transform-origin: right center;
+}
+
+.right {
+  left: 130px;
+  transform: rotate(-40deg);
+  transform-origin: left center;
+}
+
+.blossom {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  background-color: #ef9abd;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 1s, transform 1s;
+}
+
+.flower-one {
+  top: 30px;
+  left: 103px;
+}
+
+.flower-two {
+  top: 65px;
+  left: 30px;
+}
+
+.flower-three {
+  top: 65px;
+  right: 30px;
+}
+
+.flower-four {
+  top: 105px;
+  left: 65px;
+}
+
+.flower-five {
+  top: 105px;
+  right: 65px;
+}
+
+.flower-seven {
+  top: 65px;
+  left: 80px;
+}
+
+.flower-eight {
+  top: 65px;
+  left: 130px;
+}
+
+button {
+  padding: 12px 24px;
+  background-color: #354d63;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Spring styles */
+
+body.spring {
+  background-color: #e3efcf;
+  color: #47633e;
+}
+
+.spring .blossom {
+  opacity: 1;
+  transform: scale(1);
+  animation: bloom 3s forwards;
+}
+
+@keyframes bloom {
+  from {
+    background-color: #89b86b;
+  }
+
+  to {
+    background-color: #ef9abd;
+  }
+}
+
+.spring .tree {
+  border-bottom-color: #789b58;
+}
+
+.spring button {
+  background-color: #47633e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .blossom {
+    transition: none;
+  }
+
+  .spring .blossom {
+    animation: none;
+  }
+}
