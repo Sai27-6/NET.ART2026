@@ -1,0 +1,144 @@
+html, body, .screen {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  background-color: #eee4ff;
+  transition: background-color 1.4s ease;
+}
+
+.awake {
+  background-color: #f8e4ea;
+}
+
+.lively {
+  background-color: #ffe5ce;
+}
+
+p {
+  position: relative;
+  top: 18px;
+  width: 440px;
+  max-width: 82%;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 16px;
+  text-align: center;
+  line-height: 1.4;
+  color: #514765;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.shapes {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 20% 20% 20% 20% 20%;
+  grid-template-rows: auto auto auto;
+}
+
+.zone {
+  position: relative;
+}
+
+.shape {
+  position: absolute;
+  z-index: -1;
+  left: 34%;
+  top: 48%;
+  width: 38px;
+  height: 38px;
+  transition: margin-left 0.4s ease, margin-top 0.4s ease;
+  animation: drift 11s ease-in-out infinite alternate;
+}
+
+.square {
+  background-color: #adcfc7;
+}
+
+.circle {
+  top: 60%;
+  background-color: #cebbdf;
+  border-radius: 50%;
+  animation-duration: 13s;
+}
+
+.triangle {
+  left: 45%;
+  top: 35%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 20px 38px 20px;
+  border-color: transparent transparent #afd0e5 transparent;
+  animation-duration: 8s;
+}
+
+.scatter .shape {
+  margin-left: 22px;
+  margin-top: -18px;
+}
+
+.awake .shape {
+  animation-duration: 6s;
+}
+
+.awake .square, .awake .circle {
+  background-color: #edbc91;
+}
+
+.awake .triangle {
+  border-color: transparent transparent #edbc91 transparent;
+}
+
+.lively .shape {
+  animation-duration: 1.8s;
+}
+
+.lively .square, .lively .circle {
+  background-color: #ffa238;
+}
+
+.lively .triangle {
+  border-color: transparent transparent #f05c49 transparent;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(-30px, 15px) rotate(0deg);
+  }
+  50% {
+    transform: translate(20px, -35px) rotate(25deg);
+  }
+  100% {
+    transform: translate(55px, 10px) rotate(50deg);
+  }
+}
+
+.extra {
+  left: 60%;
+  top: 72%;
+  width: 24px;
+  height: 24px;
+  animation: appear 1.6s ease;
+}
+
+.awake .extra, .lively .extra {
+  animation-duration: 1.6s;
+}
+
+@keyframes appear {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  65% { opacity: 1; }
+  100% { opacity: 0; }
+}
